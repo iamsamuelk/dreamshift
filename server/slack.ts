@@ -15,7 +15,7 @@ import path from 'node:path';
 import { MEDIA_MAX, readMediaFor } from './routes/media.ts';
 import { addChannelApi } from './routes/channels.ts';
 import { getPerson, isMultiplayer } from './people.ts';
-import { asideUrls, BOLD, BOLD_ITALIC, BOLD_UNDER, botTaken, claimCode, dropCodes, unbold, inOrder, inbound, keyOf, linkCode, ownWords, pairSafe, personOfKey, registerChannel, saveFile, say, store, type Channel } from './channels.ts';
+import { asideUrls, BOLD, BOLD_ITALIC, BOLD_UNDER, botTaken, claimCode, dropCodes, unbold, inOrder, inbound, keyOf, linkCode, ownWords, personOfKey, registerChannel, saveFile, say, store, type Channel } from './channels.ts';
 import { clip } from '../shared/text/clip.ts';
 
 /** `names`: how each allowed user is called ("Ada Lovelace"), shown next to their id in Settings. */
@@ -108,7 +108,7 @@ export function splitSection(text: string): string[] {
   while (rest.length > SECTION_MAX) {
     let cut = rest.lastIndexOf('\n', SECTION_MAX);
     if (cut < SECTION_MAX / 2) cut = rest.lastIndexOf(' ', SECTION_MAX);
-    if (cut < SECTION_MAX / 2) cut = pairSafe(rest, SECTION_MAX);
+    if (cut < SECTION_MAX / 2) cut = clip(rest, SECTION_MAX).length;
     // Never split a Slack entity (&amp; etc.) or an angle-bracket link/mention.
     const amp = rest.lastIndexOf('&', cut - 1);
     if (amp >= 0 && rest.lastIndexOf(';', cut - 1) < amp) {
@@ -117,7 +117,7 @@ export function splitSection(text: string): string[] {
     }
     const lt = rest.lastIndexOf('<', cut - 1);
     if (lt > 0 && rest.lastIndexOf('>', cut - 1) < lt && rest.indexOf('>', lt) >= cut) cut = lt;
-    if (cut < 1) cut = pairSafe(rest, SECTION_MAX);
+    if (cut < 1) cut = clip(rest, SECTION_MAX).length;
     out.push(rest.slice(0, cut));
     rest = rest.slice(cut);
   }

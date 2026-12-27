@@ -184,9 +184,8 @@ type Answer = { content: string; toolCalls: ToolCall[]; usage: LoopUsage | null;
 /** For the request body: a string cut through an emoji (a long command output or file line cut to size) ends in half
  *  of a surrogate pair, which JSON.stringify writes as a lone `\ud83c`. That is not valid JSON for every API (the
  *  Anthropic API refuses the request: "no low surrogate in string"), and the saved session would send it every turn.
- *  The half becomes U+FFFD. */
-const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
-const wellFormed = (_key: string, v: unknown) => (typeof v === 'string' ? v.replace(LONE_SURROGATE, '\uFFFD') : v);
+ *  The half becomes U+FFFD (as toWire does for the apps). */
+const wellFormed = (_key: string, v: unknown) => (typeof v === 'string' ? v.toWellFormed() : v);
 
 /** One streamed chat completion. Network errors (also a stream that drops mid-answer) and 5xx are tried again (3 times); in-stream API errors, invalid JSON and aborts throw at once. */
 export async function complete(o: Pick<LoopOptions, 'baseUrl' | 'apiKey' | 'headers' | 'model' | 'signal' | 'maxTokens' | 'fetch' | 'extraBody' | 'ollamaContext'>, messages: Msg[], tools: { type: 'function'; function: { name: string; description: string; parameters: Record<string, unknown> } }[]): Promise<Answer> {

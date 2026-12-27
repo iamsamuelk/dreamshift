@@ -30,6 +30,7 @@ import { defOf, exportCred } from './credseal.mjs'
 import { getSecret } from './secrets.mjs'
 import { APP_TOKEN_KEY, appTokenAt } from './github.mjs'
 import tokenretry from './tokenretry.cjs'
+import { clip } from './clip.cjs'
 
 const { retryToken, tokenFailure } = tokenretry
 
@@ -253,13 +254,7 @@ async function tokenRequest(endpoint, params, entry, f = fetch, { sleep } = {}) 
   throw Object.assign(new Error(`token endpoint ${why}`), { kind: got.kind ?? tokenFailure(got) })
 }
 
-/** `s` cut to `n` UTF-16 units, never between the two halves of an emoji (web/imagerefs.ts `clip` is the same rule). */
-const cutText = (s, n) => {
-  const text = String(s ?? '')
-  if (text.length <= n) return text
-  const c = text.charCodeAt(n - 1)
-  return text.slice(0, c >= 0xd800 && c <= 0xdbff ? n - 1 : n)
-}
+const cutText = (s, n) => clip(String(s ?? ''), n)
 
 /** Keeps the last failure on the login (no token in it), so `gateway status` can show it until a login or renewal works. */
 export function noteError(store, name, error, now = Date.now()) {
