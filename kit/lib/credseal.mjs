@@ -19,7 +19,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
-import { CONFIG_DIR, HOME, fill, readJson, writeJson } from './util.mjs'
+import { CONFIG_DIR, HOME, fill, readJson, writeFileAtomic, writeJson } from './util.mjs'
 import { ms365EmailOf, tokenFile } from './signin.mjs'
 
 export const CRED_V = 1
@@ -302,9 +302,7 @@ function writeMs365(file, data, c, purpose, dir, sealed) {
   const cipher = createCipheriv('aes-256-gcm', key, iv)
   cipher.setAAD(Buffer.from(`ms365:v2:A256GCM:${purpose}`, 'utf8'))
   const body = Buffer.concat([cipher.update(JSON.stringify(data), 'utf8'), cipher.final()])
-  const tmp = `${file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`
-  fs.writeFileSync(tmp, JSON.stringify({ _cacheEnvelope: true, v: 2, alg: 'A256GCM', iv: iv.toString('base64'), tag: cipher.getAuthTag().toString('base64'), data: body.toString('base64') }), { mode: 0o600 })
-  fs.renameSync(tmp, file)
+  writeFileAtomic(file, JSON.stringify({ _cacheEnvelope: true, v: 2, alg: 'A256GCM', iv: iv.toString('base64'), tag: cipher.getAuthTag().toString('base64'), data: body.toString('base64') }))
 }
 
 /**
