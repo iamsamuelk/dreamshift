@@ -13,7 +13,7 @@ import dns from 'node:dns/promises';
 import { getDomain, getPublicSuffix } from 'tldts';
 import { internalAddress } from './netaddr.ts';
 import { outlookHeadAt, quoteHeadAt, WHEN } from '../kit/lib/quotehead.mjs';
-import { clip } from '../web/imagerefs.ts';
+import { clip } from '../shared/text/clip.ts';
 import { isSignoff } from '../web/mailview.ts';
 import { ImapFlow } from 'imapflow';
 import { simpleParser, type ParsedMail } from 'mailparser';

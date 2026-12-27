@@ -22,7 +22,7 @@ import { cleanEnv } from './env.ts';
 import type { IssueStatus } from '../web/issues.ts';
 import { personZone } from './cronzone.ts';
 import { wallOf } from '../web/wallclock.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clip } from '../shared/text/clip.ts';
 
 export type ImportResult = { added: number; updated: number; skipped: number; groups: string[] };
 

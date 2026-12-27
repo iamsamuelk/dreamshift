@@ -14,7 +14,7 @@
 // is on every approval card, also without `expires` or `check`: the person sees a page with nothing to approve and
 // taps it.
 import type { ChatEvent } from './store.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clip } from '../shared/text/clip.ts';
 
 export type Approval = {
   /** The approval page (https), opened in-app on the person's device. */

@@ -35,7 +35,7 @@ import { archivedSecretOf } from './pwstore.ts';
 import { setAside } from './setaside.ts';
 import { getSettings, type Language } from './settings.ts';
 import { serverTextIn } from '../web/i18n/server.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clipDots } from '../shared/text/clip.ts';
 
 export type ChannelId = 'whatsapp' | 'telegram' | 'slack' | 'discord' | 'email' | 'imessage';
 export const CHANNEL_IDS: ChannelId[] = ['whatsapp', 'telegram', 'slack', 'discord', 'email', 'imessage'];
@@ -717,7 +717,7 @@ export async function inbound(person: string | null, ch: ChannelId, m: InMsg): P
   if (m.quoted?.trim()) {
     const qt = m.quoted.trim();
     // clip, not slice: a cut inside an emoji would leave half a surrogate in the agent's message.
-    text = `(Replying to: "${qt.length > 300 ? `${clip(qt, 299)}…` : qt}")\n${text}`;
+    text = `(Replying to: "${clipDots(qt, 300)}")\n${text}`;
   }
   if (m.files?.length) text = `${text}\n\nAttached files (open them with the Read tool):\n${m.files.map((f) => `- ${f}`).join('\n')}`.trim();
   const voice = m.audio ? saveVoice(await wavOf(m.audio), person).id : undefined;

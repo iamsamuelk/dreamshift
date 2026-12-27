@@ -15,7 +15,7 @@ import { addChannelApi } from './routes/channels.ts';
 import { getPerson, isMultiplayer } from './people.ts';
 import { asideUrls, BOLD, BOLD_ITALIC, BOLD_UNDER, botTaken, claimCode, dropCodes, inOrder, inbound, keyOf, linkCode, ownWords, personOfKey, registerChannel, saveFile, say, store, unbold, type Channel } from './channels.ts';
 import { serverTextIn } from '../web/i18n/server.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clip } from '../shared/text/clip.ts';
 
 /** The bot's command menu (setMyCommands); the app's other languages come from web/i18n/<language>/server.ts. */
 const TG_COMMANDS = [

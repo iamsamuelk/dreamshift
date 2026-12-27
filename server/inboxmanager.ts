@@ -29,7 +29,7 @@ import { getProvider, listProviders, providerModels, tierModelsFor } from './pro
 import { defaultProvider } from './modelready.ts';
 import { openModel } from './openmodels.ts';
 import { aiLimitState, budgetState, spentThisMonth, stuckReason, type BotStats } from './bots.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clip } from '../shared/text/clip.ts';
 
 export const MANAGER_NAME = 'Inbox manager';
 export const MANAGER_FACE = 'g:smile';

@@ -9,7 +9,7 @@ import { ModelLabel } from './Models.tsx';
 import { contextPct } from './panelorder.ts';
 import { placeName, usePlaces } from './Places.tsx';
 import { Button, Count, Dialog, Dot, IconButton } from './ui.tsx';
-import { cutLine } from './imagerefs.ts';
+import { clipDots } from '../shared/text/clip.ts';
 
 export { cronText, nextRunText } from './cron.ts';
 
@@ -602,5 +602,5 @@ export function Panel({ task, events, info, onPreview, onOpenFile, onCompact, on
 /** A short name for a job: its prompt up to the first "run." or sentence end. */
 export function schedTitle(prompt: string) {
   const t = prompt.trim().split(/\s+run\b|(?<=[.!?])\s/)[0] ?? prompt;
-  return cutLine(t, 60);
+  return clipDots(t, 60);
 }

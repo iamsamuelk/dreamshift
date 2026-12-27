@@ -21,13 +21,13 @@ import { undoable } from "./undo.ts";
 import { Button, Dot, Empty, IconButton, StatusMark } from "./ui.tsx";
 import { TaskPageSkeleton } from "./skeletons.tsx";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from "./components/ui/dropdown-menu.tsx";
-import { cutLine } from "./imagerefs.ts";
+import { clipDots } from "../shared/text/clip.ts";
 
 /** A short name for a job: its title, else its prompt up to the first "run." or sentence end (like the panel's). */
 export function jobName(j: WorkflowJob) {
   if (j.title?.trim()) return tidyJobTitle(j.title);
   const t = j.prompt.trim().split(/\s+run\b|(?<=[.!?])\s/)[0] ?? j.prompt;
-  return cutLine(t, 60);
+  return clipDots(t, 60);
 }
 
 type Common = {
@@ -123,7 +123,7 @@ const lastRun = (j: WorkflowJob, tr: Tr): { icon: ReactNode; label: string; tone
       label: how,
       tone: end === "failed" ? "bad" : end === "quiet" ? "" : "ok",
       when,
-      tip: `${how} · ${when}${text ? `: ${text.length > 400 ? `${text.slice(0, 397)}…` : text}` : ""}`,
+      tip: `${how} · ${when}${text ? `: ${clipDots(text, 400)}` : ""}`,
     };
   }
   if (j.lastRunAt) return { icon: null, label: "", tone: "", when: since(j.lastRunAt), tip: since(j.lastRunAt) };

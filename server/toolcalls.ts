@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { homeData } from './datahome.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clipDots } from '../shared/text/clip.ts';
 
 export type ToolCall = { at: number; name: string; args: string; failed: boolean };
 
@@ -93,7 +93,7 @@ export function argsLine(args: unknown): string {
     s = '';
   }
   s = scrubString(s);
-  return s.length > ARGS_MAX ? `${clip(s, ARGS_MAX - 1)}…` : s;
+  return clipDots(s, ARGS_MAX);
 }
 
 function loadFromDisk(taskId: string): ToolCall[] {

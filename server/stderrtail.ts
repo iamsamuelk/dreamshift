@@ -5,7 +5,7 @@
  * stays a bare "Claude Code process exited with code 1" and the reason was only in the service log. `withStderrTail`
  * adds it in the SDK's own format, so the person sees why and crashRetryDelay treats it like the SDK's errors.
  */
-import { clipEnd } from '../web/imagerefs.ts';
+import { clipEnd } from '../shared/text/clip.ts';
 
 /** At most this many characters of stderr go into the error (the SDK keeps 2048; an error card needs less). */
 export const STDERR_TAIL_CHARS = 1000;

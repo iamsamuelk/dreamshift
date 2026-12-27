@@ -20,7 +20,7 @@ import { serverLabel } from './servername.ts';
 import { uploadMayGo, writeUnique } from './routes/media.ts';
 import { uploadCopyName, uploadPaths } from './uploadpaths.ts';
 import { taskVoiceFiles } from './voice.ts';
-import { clip } from '../web/imagerefs.ts';
+import { clip } from '../shared/text/clip.ts';
 
 export type Place = {
   id: string;
