@@ -684,3 +684,15 @@ test('failed writes roll back the in-memory cache and keep Undo retryable', (t) 
   assert.equal(issues.restoreIssue('ann', seed.id).id, seed.id);
   assert.ok(issues.findIssue('ann', seed.id));
 });
+
+test('personByRef: a person by id, else by name or git email, any case, spaces at the ends ignored', () => {
+  const person = (id: string, name: string, email: string) => ({ id, name, git: { name, email } }) as Parameters<typeof issues.personByRef>[0][number];
+  const people = [person('ann', 'Ann Lee', 'ann@example.com'), person('bob', ' Bob Marsh', 'bob@example.com')];
+  assert.equal(issues.personByRef(people, 'bob')?.id, 'bob');
+  assert.equal(issues.personByRef(people, 'BOB')?.id, 'bob');
+  assert.equal(issues.personByRef(people, '  ann lee ')?.id, 'ann');
+  assert.equal(issues.personByRef(people, 'bob marsh')?.id, 'bob');
+  assert.equal(issues.personByRef(people, 'Ann@Example.com')?.id, 'ann');
+  assert.equal(issues.personByRef(people, 'carl'), undefined);
+  assert.equal(issues.personByRef(people, ''), undefined);
+});
