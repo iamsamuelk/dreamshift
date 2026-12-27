@@ -184,7 +184,6 @@ const missing = (what = 'Not in the demo'): DemoAnswer => ({ status: 404, body: 
 function newTask(s: DemoState, now: number, prompt: string, cwd: unknown, d: DemoData): Obj {
   s.n += 1;
   const id = `t${s.n}`;
-  // clip, not slice: a limit inside an emoji drops one character, never half a surrogate pair.
   const title = clip(prompt.split('\n')[0] || 'New chat', 48);
   const t: Obj = { id, title, cwd: typeof cwd === 'string' && cwd ? cwd : `${d.dir}api`, status: 'working', busy: true, updatedAt: now, now: { text: d.newTaskNow } };
   s.tasks.unshift(t);

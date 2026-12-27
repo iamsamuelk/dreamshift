@@ -25,7 +25,6 @@ export function oneLine(text: string | undefined, max = 160): string {
     .split('\n')
     .map((l) => l.replace(/^[#>*\-\s]+/, '').replace(/[*`]/g, '').trim())
     .find(Boolean) ?? '';
-  // clip, not slice: the cut never leaves half an emoji before the "…".
   return clipDots(line, max);
 }
 

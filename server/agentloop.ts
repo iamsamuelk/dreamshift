@@ -105,7 +105,6 @@ export class LoopHttpError extends Error {
   /** How long the API asked to wait (its Retry-After header), if it said. */
   retryAfterMs?: number;
   constructor(status: number, body: string, retryAfter?: number) {
-    // clip, not slice: a body cut at 500 never ends in half a surrogate pair.
     super(`HTTP ${status}: ${clip(body, 500)}`);
     this.status = status;
     this.body = body;
@@ -741,7 +740,6 @@ export async function runBuiltin(name: string, a: Record<string, unknown>, o: { 
       const shown: string[] = [];
       let size = 0;
       for (const l of lines.slice(from - 1, from - 1 + n)) {
-        // clip, not slice: a very long line never reaches the model with half an emoji at the cut.
         const row = `${String(from + shown.length).padStart(6)}\t${clipDots(l, 2000)}`;
         size += row.length + 1;
         if (size > READ_MAX) break;

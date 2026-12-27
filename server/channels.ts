@@ -710,7 +710,6 @@ export async function inbound(person: string | null, ch: ChannelId, m: InMsg): P
   let text = m.text.trim();
   if (m.quoted?.trim()) {
     const qt = m.quoted.trim();
-    // clip, not slice: a cut inside an emoji would leave half a surrogate in the agent's message.
     text = `(Replying to: "${clipDots(qt, 300)}")\n${text}`;
   }
   if (m.files?.length) text = `${text}\n\nAttached files (open them with the Read tool):\n${m.files.map((f) => `- ${f}`).join('\n')}`.trim();
