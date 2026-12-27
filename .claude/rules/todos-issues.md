@@ -38,13 +38,7 @@ Linear reimport: prioritize the selected teams before capping the missing-ID loo
 
 GitHub import: GitHub ignores case in owner and repository names. Compare owner/repo#number without regard to case both when matching a to-do (`extKey` in `server/issues.ts`) and when checking for closures (`missingGithubIssues` in `server/issueimport.ts`). Keep the spelling stored on the to-do. When choosing imported keys, reserve existing to-do keys and aliases so a new import cannot take over an older reference. Tests in `server/issueimport.test.ts`.
 
-CSV import, slash dates: only valid calendar dates count when `dayFirstDates` infers the order for each due or created column. An impossible date like 31/13/2026 must not change how other rows are read. Mixed or ambiguous columns still default to month first. Test in `server/issueimport.test.ts`.
-
-CSV import, ClickUp's dates (#4696): its date columns are Unix times, and ClickUp keeps a day without a time at 4:00 in the zone of the person who set it. `csvDate` reads such a time as the day in `tz`, the person's zone (`personZone`, Settings `timeZone`), which `importCsv` and `previewCsv` pass (the route gives the preview the person); without a known zone the service's own, as before. Test in `server/issueimport.test.ts` (the file runs in UTC, the person in India).
-
-CSV import, zoned text timestamps: `csvDate` reads text timestamps that carry a time and zone (e.g. RFC 2822 or `"Dec 16, 2026 01:30 AM UTC"`) as the calendar day in `tz` via `wallOf`, while date-only text (`"Dec 16, 2026"`) keeps its written day. Test in `server/issueimport.test.ts`.
-
-CSV import, ClickUp's lists (#4910): ClickUp writes Assignees and Tags as one bracketed list per cell (`[Ada Lovelace,Bob Marsh]`, `[bug,urgent]`, `[]` for none). `listCell` (`server/issueimport.ts`) takes off a pair of brackets around the whole cell before `fromCsv` splits the labels and hands the assignee cell to `personOf`; brackets inside a cell (`[WIP] docs`) stay. Without it the tags were `[bug` and `urgent]`, no name matched a person, and `[]` counted as an assignee (alone: "me", so the to-do missed the backlog).
+CSV import (`server/issueimport.ts`): status and priority come from one fixed table each of the standard values Jira, Linear, Asana, ClickUp, Trello, Notion and GitHub Projects export (`STATUSES`, `PRIORITIES`; any case, `_`/`-` as spaces); a team's own names are To do and no priority, never guessed, and no words get added for single exports. A date is its written day; a time with a zone (read once by `ZONED`) and a Unix time give the day in the person's zone (`personZone`); text without a year is no date. ClickUp's bracketed lists go through `listCell`; `dayFirstDates` decides d/m vs m/d per column. The formats and their cases are the tests in `server/issueimport.test.ts`.
 
 See also (notes that name the same files; read them before you change shared rules): `http-server-routes`, `android-app`, `cards-iphone`.
 
