@@ -32,3 +32,5 @@ See also (notes that name the same files; read them before you change shared rul
 - **Number keys:** 1–9 count by the digit typed, else by the key's position where the number row types other characters without Shift (AZERTY; `numberKey` in `web/keys.ts`, `keys.test.ts`).
 
 A multi-select card's Send is under the options from the start, greyed out until the first tick (web `PicksBar` in `Chat.tsx`, iPhone `DockAskCard`, Android `Cards.kt`; docs/cards.md): the first tick never adds a row and moves the options, so a quick second tap lands on the option it was meant for, not on "Send 1" (ChatScenarioUITests.testAskMultiSelectionAndSend, #6009).
+
+Markdown marks out of a line (`noMarks` in `web/headline.ts`, iPhone `String.noMarks`, Android `Cards.unmark`) follow the cases of `web/headline.cases.json`, which `headline.test.ts`, `HeadlineTests` and `DockTest` run. A folded card's title and the iPhone's one-line question build on it per line (`firstLine` in `web/dock.ts`, iPhone `String.unmarkedLine`, Android `Cards.first`).
