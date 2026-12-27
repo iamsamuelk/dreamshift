@@ -370,7 +370,7 @@ enum TurnFold {
 
     /// The "N files changed" line at the end of a turn that edited files.
     static func filesChangedLabel(_ count: Int, tr: (String, [String: String]) -> String) -> String {
-        tr(count == 1 ? "{n} file changed" : "{n} files changed", ["n": String(count)])
+        plural("{n} file changed", "{n} files changed", count)
     }
 }
 

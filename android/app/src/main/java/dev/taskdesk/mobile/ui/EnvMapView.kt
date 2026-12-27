@@ -194,12 +194,7 @@ internal fun EnvMapView(
 internal fun EnvDeviceLabel(device: EnvMap.EnvDevice, inMap: Boolean = false, compact: Boolean = false) {
     val p = LocalPalette.current
     val state = when (device.state) {
-        "working" -> when {
-            compact && device.tasks == 1 -> tr("1 chat")
-            compact -> tr("{n} chats", "n" to device.tasks)
-            device.tasks == 1 -> tr("Working · 1 chat")
-            else -> tr("Working · {n} chats", "n" to device.tasks)
-        }
+        "working" -> if (compact) plural("1 chat", "{n} chats", device.tasks) else plural("Working · 1 chat", "Working · {n} chats", device.tasks)
         "online" -> tr("Online")
         "offline" -> tr("Offline")
         else -> null

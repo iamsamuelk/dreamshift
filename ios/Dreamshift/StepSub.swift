@@ -32,7 +32,7 @@ struct StepSub: Codable, Equatable {
         default: break
         }
         if let n = sub.toolUses, n.isFinite, n > 0 {
-            out.append(n == 1 ? tr("1 tool use", [:]) : tr("{n} tool uses", ["n": String(Int(n.rounded()))]))
+            out.append(plural("1 tool use", "{n} tool uses", Int(n.rounded())))
         }
         let end = sub.status == "running" ? now : sub.endedAt
         if let start = sub.startedAt, let end, start.isFinite, end.isFinite, start > 0, end >= start {

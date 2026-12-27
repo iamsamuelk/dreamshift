@@ -34,7 +34,7 @@ data class StepSub(
                 "stopped" -> out += tr("Stopped", emptyMap())
             }
             val n = sub.toolUses
-            if (n != null && n.isFinite() && n > 0) out += if (n == 1.0) tr("1 tool use", emptyMap()) else tr("{n} tool uses", mapOf("n" to Math.round(n)))
+            if (n != null && n.isFinite() && n > 0) out += plural("1 tool use", "{n} tool uses", Math.round(n))
             val start = sub.startedAt
             val end = if (sub.status == "running") now else sub.endedAt
             if (start != null && end != null && start.isFinite() && end.isFinite() && start > 0 && end >= start) out += time(end - start)

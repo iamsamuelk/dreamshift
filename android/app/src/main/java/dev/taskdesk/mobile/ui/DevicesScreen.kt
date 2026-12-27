@@ -315,7 +315,7 @@ private fun EnvDeviceRows(
         else -> device.ssh ?: device.host
     }
     val stateTip = when (device.state) {
-        "working" -> if (device.tasks == 1) tr("Working · 1 chat") else tr("Working · {n} chats", "n" to device.tasks)
+        "working" -> plural("Working · 1 chat", "Working · {n} chats", device.tasks)
         "online" -> tr("Online")
         "offline" -> tr("Offline")
         else -> null
@@ -340,7 +340,7 @@ private fun EnvDeviceRows(
                 mem?.let { tr("{n} GB free", "n" to String.format(java.util.Locale.US, "%.1f", it / 1024)) }, LineIcons.Memory)
             val chats = device.place != null && device.error == null
             NumCell(if (chats) device.tasks.toString() else null,
-                if (device.tasks == 1) tr("1 chat") else tr("{n} chats", "n" to device.tasks), LineIcons.Message)
+                plural("1 chat", "{n} chats", device.tasks), LineIcons.Message)
             if (!detail && actions.isNotEmpty()) Box {
                 IconButton(onClick = { menu = true }, Modifier.size(Cell.SIZE)) { Icon(Icons.Filled.MoreVert, tr("Actions"), Modifier.size(18.dp)) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

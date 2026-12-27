@@ -122,7 +122,7 @@ private fun shownTile(t: ChatMenu.Tile, b: BotStats): String = when (t.label) {
         else -> tr("On")
     }
     "Outcome" -> b.bot.metric?.text?.takeIf { it.isNotBlank() } ?: botState(b) // i18n-ignore
-    "Shipped" -> if (b.shipped == 1) tr("{n} PR", "n" to 1) else tr("{n} PRs", "n" to b.shipped) // i18n-ignore
+    "Shipped" -> plural("{n} PR", "{n} PRs", b.shipped) // i18n-ignore
     "Next" -> when { // i18n-ignore
         b.working -> tr("now")
         b.nextWake != null && b.nextWake > 0 -> shownWhen(b.nextWake.toLong())

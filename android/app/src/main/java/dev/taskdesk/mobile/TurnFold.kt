@@ -386,5 +386,5 @@ object TurnFold {
 
     /** The "N files changed" line at the end of a turn that edited files. */
     fun filesChangedLabel(count: Int, tr: ToolTr): String =
-        tr(if (count == 1) "{n} file changed" else "{n} files changed", mapOf("n" to count.toString()))
+        plural("{n} file changed", "{n} files changed", count)
 }
