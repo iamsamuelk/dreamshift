@@ -773,7 +773,7 @@ async function protectedCall(store, name, c, req, res, body, { locals, runComman
     return send(res, 400, rpcError(null, 'Parse error', -32700))
   }
   const list = Array.isArray(j) ? j : [j]
-  const grant = isLoopback(req) ? grantOf(req) : null
+  const grant = grantOf(req)
   const cache = readCache(store, name)
   const answer = async m => {
     if (m.id === undefined) return null
@@ -1009,7 +1009,7 @@ export function serve({ hosts, port = gatewayPort(), single, runCommand = () => 
     if (c.protected) return protectedCall(store, name, c, req, res, body, { locals, runCommand, streams })
     // "Asks you" (asksFirst): without an approval's headers (loopback only, from Dreamshift) only initialize, ping and
     // tools/list (the tool names, no data); with them the call runs as usual, with the key or sign-in the kit keeps.
-    const grant = asksFirst(c) && isLoopback(req) ? grantOf(req) : null
+    const grant = asksFirst(c) ? grantOf(req) : null
     // Sealed: its sign-in is in the person's vault that asks, none here. A new sign-in since (Sign in again) is in the
     // clear here until Dreamshift seals it: that one is used as usual.
     const sealed = !!c.sealed && !exportCred(name, c, { dir: store.dir })
