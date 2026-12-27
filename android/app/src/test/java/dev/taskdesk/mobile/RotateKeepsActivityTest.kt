@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
  *  the person typed, attached or opened stays on every screen, not only on forms that save their state. A hardware
  *  keyboard still restarts it, so PhoneKeys.connected reads a fresh configuration. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = android.app.Application::class)
+@Config(application = android.app.Application::class)
 class RotateKeepsActivityTest {
     private fun configChanges(): Int {
         val app = RuntimeEnvironment.getApplication()
