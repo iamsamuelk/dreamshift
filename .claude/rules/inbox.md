@@ -3,6 +3,7 @@ paths:
   - "web/InboxPage.tsx"
   - "web/mailcompose.ts"
   - "web/mailview.ts"
+  - "web/snippets.ts"
   - "web/public/channels/**"
   - "server/inboxsync.ts"
   - "kit/lib/inboxsync.mjs"
@@ -65,6 +66,8 @@ Snippet name variables use the same recipient separators and quoted display name
 
 Only supplied snippet variables are expanded. Custom fields such as {constructor} stay available to fill (web/snippets.test.ts).
 
+The titles a snippet's `{first_name}` skips before a name (`TITLES`, `ARABIC_TITLES`, `DIPLOMA`, `ACADEMIC` and the degrees after it, `SUFFIX`, in `web/snippets.ts`) are frozen: a new title or a new language is a feature, not a bug fix; open an issue first and change the lists as one planned step, never one title per pull request.
+
 Gmail's HTML mail can reference an inline image by Content-ID even when the image part has no filename. The thread view resolves it under the usual inline-image limits. Covered by kit/test/inboxsync.test.mjs.
 
 Gmail body selection skips attached message parts and their descendants, even when they appear before the outer message body. The attachment still appears in the file list when Gmail gives it a filename; its own attachments and inline images do not (`mailParts`).
@@ -75,7 +78,7 @@ A sign-off with the name on the same line (`SIGNOFF_WORD` in `web/mailview.ts`) 
 
 A German sign-off written with "ue" for "ü", as a keyboard or system without umlauts writes it ("Viele Gruesse", "Mit freundlichen Gruessen"), folds the same way (`SIGNOFF` and `SIGNOFF_WORD` in `web/mailview.ts`). Test in `web/mailview.test.ts`.
 
-The sign-off words are one list, `SIGNOFF` in `web/mailview.ts`, in the app's languages ("Saludos", "Cordialement" too): the Email channel reads it through `isSignoff` (`commandOf` in `server/email.ts`), so a new word goes only there. Test in `web/mailview.test.ts`.
+The sign-off words are one list, `SIGNOFF` in `web/mailview.ts`, in the app's languages ("Saludos", "Cordialement" too): the Email channel reads it through `isSignoff` (`commandOf` in `server/email.ts`), so a new word goes only there. Test in `web/mailview.test.ts`. The lists are frozen: a new sign-off, a new spelling of one or a new language is a feature, not a bug fix; open an issue first and add the words as one planned step, never one sign-off per pull request (eight PRs grew `SIGNOFF` and `SIGNOFF_WORD` a word at a time).
 
 A plain-text mail folds its tail after a sign-off (`trimText` and `SIGNOFF` in `web/mailview.ts`); a German one is also known in Swiss spelling, "ss" for "ß" ("Freundliche Grüsse", "Mit freundlichen Grüssen", "Gruss"). The "Mit … Grüßen" forms it knows ("Mit lieben Grüßen", "Mit vielen Grüßen", "Mit sonnigen Grüßen") fold too. Test in `web/mailview.test.ts`.
 
