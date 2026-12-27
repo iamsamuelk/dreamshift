@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.taskdesk.mobile.api.Api
 import dev.taskdesk.mobile.api.LoadHistory
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt

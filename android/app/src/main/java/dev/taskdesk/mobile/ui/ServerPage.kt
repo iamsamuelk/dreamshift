@@ -59,6 +59,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.ui.semantics.Role
 import dev.taskdesk.mobile.api.TrackReport
 import dev.taskdesk.mobile.api.VersionInfo
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 import dev.taskdesk.mobile.CareRules
 import dev.taskdesk.mobile.UpdateBefore

@@ -1,5 +1,6 @@
 package dev.taskdesk.mobile.ui
 
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween

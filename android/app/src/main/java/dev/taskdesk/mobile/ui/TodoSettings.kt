@@ -73,6 +73,7 @@ import dev.taskdesk.mobile.api.IssueImportSource
 import dev.taskdesk.mobile.api.IssueImportStatus
 import dev.taskdesk.mobile.api.IssueList
 import dev.taskdesk.mobile.api.LinearTeams
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 import dev.taskdesk.mobile.vault.Note
 import kotlinx.coroutines.Dispatchers

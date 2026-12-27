@@ -78,6 +78,7 @@ import dev.taskdesk.mobile.Quotes
 import dev.taskdesk.mobile.Reactions
 import dev.taskdesk.mobile.VoiceRules
 import dev.taskdesk.mobile.api.ChatEvent
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 
 /** Reads one message aloud at a time with Android TextToSpeech; toggling the same message stops it. */

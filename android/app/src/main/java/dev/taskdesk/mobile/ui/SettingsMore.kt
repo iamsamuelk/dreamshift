@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import dev.taskdesk.mobile.SettingsTree
 import dev.taskdesk.mobile.api.Api
 import dev.taskdesk.mobile.api.json
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 import dev.taskdesk.mobile.vault.Note
 import dev.taskdesk.mobile.vault.VaultModel

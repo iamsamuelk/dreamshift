@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.taskdesk.mobile.EnvMap
+import dev.taskdesk.mobile.plural
 import dev.taskdesk.mobile.tr
 
 @Composable
